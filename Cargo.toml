@@ -1,0 +1,32 @@
+[package]
+name = "mingt"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "mingt"
+crate-type = ["cdylib"]
+
+[dependencies]
+mlua = {
+    version = "0.12",
+    features = [
+        "luajit",
+        "module",
+        "macros",
+        "serialize"
+    ]
+}
+
+reqwest = {
+    version = "0.13.4",
+    default-features = false,
+    features = [
+        "blocking",
+        "json",
+        "query",
+        "rustls"
+    ]
+}
+
+serde_json = "1"
